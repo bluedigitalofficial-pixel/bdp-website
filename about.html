@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us — Blue Digital Pixel | Digital Marketing Agency Lahore</title>
+<meta name="description" content="Learn about Blue Digital Pixel — a creative digital marketing agency established in 2018 in Lahore, Pakistan. 200+ clients, 50+ brands, and offices in Pakistan and the UK.">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.story-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center}
+.story-text p{font-size:14.5px;color:var(--ink2);line-height:1.85;margin-bottom:16px}
+.story-text p strong{color:var(--ink)}
+.story-visual{background:var(--grad-blue);border-radius:20px;padding:40px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.story-visual::before{content:'';position:absolute;top:-40%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.15) 0%,transparent 65%);border-radius:50%}
+.sv-year{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1;margin-bottom:8px;position:relative}
+.sv-label{font-size:13px;color:rgba(255,255,255,0.75);margin-bottom:28px;font-weight:500;letter-spacing:0.5px;position:relative}
+.sv-stats{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative}
+.sv-stat{padding:20px;background:rgba(255,255,255,0.1);border-radius:14px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15)}
+.sv-stat-n{font-size:32px;font-weight:800;color:#fff;line-height:1;letter-spacing:-0.5px}
+.sv-stat-l{font-size:11.5px;color:rgba(255,255,255,0.75);margin-top:5px;font-weight:500}
+
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mv-card{background:var(--surface);border:1px solid var(--bd);border-radius:18px;padding:32px;transition:all .4s var(--ease-out);position:relative;overflow:hidden}
+.mv-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue-md)}
+.mv-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad-blue);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease-out)}
+.mv-card:hover::before{transform:scaleY(1)}
+.mv-ico{width:52px;height:52px;background:var(--blue-lt);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all .4s var(--ease-out)}
+.mv-card:hover .mv-ico{background:var(--grad-blue);transform:rotate(-8deg)}
+.mv-ico svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.7;transition:stroke .3s}
+.mv-card:hover .mv-ico svg{stroke:#fff}
+.mv-tit{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.mv-txt{font-size:14px;color:var(--ink2);line-height:1.75}
+
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.val{background:var(--surface);border:1px solid var(--bd);border-radius:14px;padding:22px;text-align:center;transition:all .4s var(--ease-out)}
+.val:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--blue-md)}
+.val-ico{width:48px;height:48px;background:var(--grad-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:var(--shadow-blue)}
+.val-ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.val-t{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.val-d{font-size:12.5px;color:var(--ink2);line-height:1.65}
+
+.timeline{position:relative;max-width:820px;margin:0 auto;padding:20px 0}
+.timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--blue) 10%,var(--blue) 90%,transparent)}
+.tl-item{position:relative;width:50%;padding:20px 40px;margin-bottom:10px}
+.tl-item:nth-child(odd){left:0;text-align:right}
+.tl-item:nth-child(even){left:50%}
+.tl-item::before{content:'';position:absolute;top:30px;width:16px;height:16px;background:var(--blue);border:4px solid var(--surface);border-radius:50%;box-shadow:0 0 0 3px var(--blue-md);z-index:2}
+.tl-item:nth-child(odd)::before{right:-8px}
+.tl-item:nth-child(even)::before{left:-8px}
+.tl-card{background:var(--surface);border:1px solid var(--bd);border-radius:14px;padding:20px;transition:all .4s var(--ease-out)}
+.tl-card:hover{border-color:var(--blue-md);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.tl-year{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--blue);margin-bottom:6px}
+.tl-t{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.tl-d{font-size:13px;color:var(--ink2);line-height:1.65}
+
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tm{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:24px;text-align:center;transition:all .4s var(--ease-out)}
+.tm:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue-md)}
+.tm-av{width:80px;height:80px;border-radius:50%;background:var(--grad-blue);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:800;letter-spacing:-1px;box-shadow:var(--shadow-blue)}
+.tm-n{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.tm-r{font-size:12px;color:var(--blue);font-weight:600;letter-spacing:0.3px}
+
+.office-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.office{background:var(--surface);border:1px solid var(--bd);border-radius:18px;padding:30px;transition:all .4s var(--ease-out);position:relative;overflow:hidden}
+.office:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue-md)}
+.of-flag{font-size:48px;margin-bottom:14px}
+.of-c{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:6px}
+.of-n{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:10px;letter-spacing:-0.3px}
+.of-addr{font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:14px}
+.of-ct{font-size:13px;color:var(--ink);font-weight:600}
+.of-ct a{color:var(--blue)}
+
+@media (max-width:900px){
+  .story-grid,.mv-grid,.office-grid{grid-template-columns:1fr}
+  .values-grid,.team-grid{grid-template-columns:1fr 1fr}
+  .timeline::before{left:12px}
+  .tl-item{width:100%;left:0 !important;padding-left:38px;text-align:left !important}
+  .tl-item::before{left:4px !important;right:auto !important}
+}
+@media (max-width:600px){
+  .values-grid,.team-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="mailto:info@bluedigitalpixel.com">info@bluedigitalpixel.com</a><span>·</span>
+    <a href="tel:+923094733141">+92 309 473 3141</a>
+  </div>
+  <div class="topbar-socials">
+    <a href="https://www.facebook.com/Bluedigitalpixel" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7c4.7-.8 8.4-4.9 8.4-9.9z"/></svg></a>
+    <a href="https://www.instagram.com/bluedigitalpixel/" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2 0 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.3 1.1.4 2.2 0 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1.1.3-2.2.4-1.3 0-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.3-1.1-.4-2.2 0-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1.1-.3 2.2-.4 1.3 0 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.2.2 2 .5 2.8.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.8.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.2-.1 2-.2 2.8-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.5-2.8.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.2-.2-2-.5-2.8-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.6-.5-2.8-.5C15.7 0 15.3 0 12 0z"/><path d="M12 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zM18.4 6.9c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"/></svg></a>
+    <a href="https://www.linkedin.com/company/bluedigitalpixel" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V8.9h3.4v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.6 0 4.3 2.4 4.3 5.4v6.3zM5.3 7.3C4.2 7.3 3.3 6.4 3.3 5.3S4.2 3.3 5.3 3.3 7.3 4.2 7.3 5.3 6.4 7.3 5.3 7.3zm1.8 13.1H3.5V8.9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
+    <a href="https://twitter.com/bluedigitalpixe" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="index.html" class="logo">Blue<span>Digital</span>Pixel</a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="services/seo.html">Our Services<span class="nav-caret"></span></a></div>
+    <div class="nav-item"><a href="case-study.html">Case Studies<span class="nav-caret"></span></a></div>
+    <a href="about.html">About Us</a>
+    <a href="index.html#blog">Blog</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html" class="nbtn">Book a Free Call</a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a> <span>/</span> <span>About Us</span></div>
+    <div class="eyebrow"><span class="pulse"></span> About Blue Digital Pixel</div>
+    <h1>We're a passionate agency building <span>digital magnets</span> since 2018</h1>
+    <p class="lead">From a small Lahore studio to an international agency with offices in Pakistan and the UK — our story is built on 200+ clients, 50+ brands, and a relentless focus on ROI.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec sw">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text reveal-left">
+        <div class="slbl">Our Story</div>
+        <h2 class="stit">A creative agency with a <span>unique vision</span></h2>
+        <p><strong>Blue Digital Pixel was born in 2018</strong> with one simple belief — every business deserves a digital presence that actually drives revenue, not just looks pretty.</p>
+        <p>We started as a small team in Lahore, Pakistan, helping local businesses compete online. Six years later, we've grown into a full-service digital marketing agency with clients across Pakistan, the UK, the US, Canada, Australia, and the UAE.</p>
+        <p>We don't chase trends or sell templated solutions. <strong>Every campaign, every website, every ad creative is built from scratch</strong> — tailored to your audience, your industry, and your goals. That's why 80% of our business comes from referrals.</p>
+        <p>Today, we're proud to be listed among the top-rated agencies on Clutch, GoodFirms, Trustpilot, and DesignRush — but the numbers we care most about are the ones on our clients' revenue reports.</p>
+      </div>
+      <div class="story-visual reveal-right">
+        <div class="sv-year">2018</div>
+        <div class="sv-label">The year it all started</div>
+        <div class="sv-stats">
+          <div class="sv-stat"><div class="sv-stat-n"><span data-count="200">0</span>+</div><div class="sv-stat-l">Happy Clients</div></div>
+          <div class="sv-stat"><div class="sv-stat-n"><span data-count="50">0</span>+</div><div class="sv-stat-l">Brands Served</div></div>
+          <div class="sv-stat"><div class="sv-stat-n"><span data-count="6">0</span>+</div><div class="sv-stat-l">Years Experience</div></div>
+          <div class="sv-stat"><div class="sv-stat-n"><span data-count="12">0</span>+</div><div class="sv-stat-l">Team Members</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="sec sg2">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">Mission & Vision</div>
+      <h2 class="stit">What drives us <span>every single day</span></h2>
+      <p class="ssub">We believe digital marketing should be a force for growth — not a black box of vague metrics.</p>
+    </div>
+    <div class="mv-grid reveal-stagger">
+      <div class="mv-card">
+        <div class="mv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+        <div class="mv-tit">Our Mission</div>
+        <div class="mv-txt">To help every business we work with turn their digital presence into a measurable revenue engine. We combine creative craftsmanship with data-driven strategy to deliver campaigns that don't just look good — they perform.</div>
+      </div>
+      <div class="mv-card">
+        <div class="mv-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="mv-tit">Our Vision</div>
+        <div class="mv-txt">To become the most trusted digital marketing partner for growth-stage businesses in South Asia and beyond — known for transparent reporting, ethical marketing practices, and a relentless focus on client ROI.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="sec sw">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">Our Core Values</div>
+      <h2 class="stit">The principles that <span>shape our work</span></h2>
+      <p class="ssub">Four values we refuse to compromise on — no matter the project size or deadline.</p>
+    </div>
+    <div class="values-grid reveal-stagger">
+      <div class="val">
+        <div class="val-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="val-t">Transparency</div>
+        <div class="val-d">Monthly reports with every KPI. No hidden fees, no vague metrics, no BS dashboards.</div>
+      </div>
+      <div class="val">
+        <div class="val-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="val-t">Performance</div>
+        <div class="val-d">Campaigns are measured by the only metric that matters — your return on investment.</div>
+      </div>
+      <div class="val">
+        <div class="val-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div class="val-t">Communication</div>
+        <div class="val-d">Dedicated account manager, weekly check-ins, and responses within 4 business hours.</div>
+      </div>
+      <div class="val">
+        <div class="val-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="val-t">Excellence</div>
+        <div class="val-d">Every pixel, every keyword, every ad variant — crafted with intention. Good enough isn't good enough.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec sg2">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">Our Journey</div>
+      <h2 class="stit">From startup to <span>top-rated agency</span></h2>
+      <p class="ssub">A brief look at the milestones that shaped Blue Digital Pixel.</p>
+    </div>
+    <div class="timeline reveal-stagger">
+      <div class="tl-item"><div class="tl-card"><div class="tl-year">2018</div><div class="tl-t">Blue Digital Pixel Founded</div><div class="tl-d">Launched in Lahore with a small team and a big vision — helping local businesses compete online.</div></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-year">2020</div><div class="tl-t">First 50 Clients</div><div class="tl-d">Crossed 50 client milestone with first international projects from the UK and UAE.</div></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-year">2022</div><div class="tl-t">Shopify & E-commerce Specialty</div><div class="tl-d">Added dedicated Shopify team — became a preferred partner for D2C brands across Pakistan.</div></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-year">2023</div><div class="tl-t">UK Office Launched</div><div class="tl-d">Opened London office to serve UK-based clients in fintech, architecture, and legal services.</div></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-year">2024</div><div class="tl-t">Top Rated on Clutch</div><div class="tl-d">Recognized as Top Digital Marketing Agency on Clutch.co with 5-star verified reviews.</div></div></div>
+      <div class="tl-item"><div class="tl-card"><div class="tl-year">2025</div><div class="tl-t">200+ Clients Served</div><div class="tl-d">Crossed the 200-client milestone with 50+ brands and presence in 6 countries.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec sw">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">Our Team</div>
+      <h2 class="stit">The people behind <span>your results</span></h2>
+      <p class="ssub">A lean, senior team of strategists, designers, developers, and marketers — most of whom have been with us for years.</p>
+    </div>
+    <div class="team-grid reveal-stagger">
+      <div class="tm"><div class="tm-av">AK</div><div class="tm-n">Ahmed Khan</div><div class="tm-r">Founder & CEO</div></div>
+      <div class="tm"><div class="tm-av">SR</div><div class="tm-n">Sara Raza</div><div class="tm-r">Head of Strategy</div></div>
+      <div class="tm"><div class="tm-av">UM</div><div class="tm-n">Usman Malik</div><div class="tm-r">Lead SEO Specialist</div></div>
+      <div class="tm"><div class="tm-av">HA</div><div class="tm-n">Hina Ali</div><div class="tm-r">Creative Director</div></div>
+      <div class="tm"><div class="tm-av">BI</div><div class="tm-n">Bilal Iqbal</div><div class="tm-r">Shopify Lead Dev</div></div>
+      <div class="tm"><div class="tm-av">ZN</div><div class="tm-n">Zainab Nasir</div><div class="tm-r">Performance Ads Lead</div></div>
+      <div class="tm"><div class="tm-av">FS</div><div class="tm-n">Faisal Sheikh</div><div class="tm-r">Web Developer</div></div>
+      <div class="tm"><div class="tm-av">MQ</div><div class="tm-n">Mariam Qureshi</div><div class="tm-r">Account Manager</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section class="sec sg2">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">Our Offices</div>
+      <h2 class="stit">Two countries. <span>One obsession with results.</span></h2>
+    </div>
+    <div class="office-grid reveal-stagger">
+      <div class="office">
+        <div class="of-flag">🇵🇰</div>
+        <div class="of-c">Pakistan Headquarters</div>
+        <div class="of-n">Lahore Office</div>
+        <div class="of-addr">605 D Block, Johar Town,<br>Lahore, Pakistan</div>
+        <div class="of-ct"><a href="tel:+923094733141">+92 309 473 3141</a></div>
+      </div>
+      <div class="office">
+        <div class="of-flag">🇬🇧</div>
+        <div class="of-c">UK Branch</div>
+        <div class="of-n">London Office</div>
+        <div class="of-addr">London,<br>United Kingdom</div>
+        <div class="of-ct"><a href="tel:+4591979709">+45 91 97 97 09</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="sg reveal-stagger">
+    <div class="sc"><div class="scn"><span data-count="200">0</span><span>+</span></div><div class="scl">Satisfied Clients</div></div>
+    <div class="sc"><div class="scn"><span data-count="70">0</span><span>%</span></div><div class="scl">Increased Traffic</div></div>
+    <div class="sc"><div class="scn"><span data-count="300">0</span><span>%</span></div><div class="scl">Increased Revenue</div></div>
+    <div class="sc"><div class="scn"><span data-count="6">0</span><span>+</span></div><div class="scl">Years in the Market</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="ctit reveal">Ready to be our <span style="color:#7aadf2">next success story?</span></div>
+  <div class="csub reveal">Let's chat about what you want to achieve — and see how we can help you get there.</div>
+  <div class="cbtns reveal">
+    <a href="contact.html" class="btn-w">Start a Conversation →</a>
+    <a href="contact.html" class="btn-ow">Book a Free Call</a>
+  </div>
+  <div class="ctrust">Free Consultancy · No commitment · 100% confidential</div>
+</div>
+
+<footer class="ft">
+  <div>
+    <div class="fl-logo">Blue<span>Digital</span>Pixel</div>
+    <div class="fl-desc">Digital marketing agency in Lahore. Established 2018. 50+ brands, 200+ clients, 6 countries.</div>
+    <div class="fl-ct">
+      <strong>Pakistan Office</strong>605 D Block Johar Town, Lahore<br>+92 309 473 3141
+      <strong>UK Office</strong>London, United Kingdom<br>+45 91 97 97 09
+      <br><br><a href="mailto:info@bluedigitalpixel.com">info@bluedigitalpixel.com</a>
+    </div>
+  </div>
+  <div class="fc"><h4>Services</h4><a href="services/seo.html">SEO</a><a href="services/ecommerce.html">E-commerce</a><a href="services/digital-marketing.html">Digital Marketing</a><a href="services/web-development.html">Web Development</a><a href="services/tiktok-marketing.html">TikTok Marketing</a><a href="services/graphic-design.html">Graphic Design</a></div>
+  <div class="fc"><h4>Company</h4><a href="about.html">About Us</a><a href="case-study.html">Case Studies</a><a href="contact.html">Contact</a><a href="index.html#blog">Blog</a><a href="contact.html">Careers</a></div>
+  <div class="fc"><h4>Resources</h4><a href="contact.html">DA Checker</a><a href="contact.html">Keyword Research</a><a href="contact.html">Plagiarism Check</a><a href="contact.html">Write for Us</a><a href="contact.html">Sitemap</a></div>
+</footer>
+<div class="fbot">
+  <span>Copyrights © 2018 Bluedigitalpixel, All rights reserved.</span>
+  <span>Best Digital Marketing Agency in Lahore Pakistan</span>
+</div>
+
+<script src="assets/animations.js"></script>
+</body>
+</html>

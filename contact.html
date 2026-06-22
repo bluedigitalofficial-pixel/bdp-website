@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us — Blue Digital Pixel | Free Digital Marketing Consultation</title>
+<meta name="description" content="Book a free consultation with Blue Digital Pixel — Lahore's top digital marketing agency. Call, email, or fill the form. We respond within 4 hours.">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+/* ===== CONTACT PAGE SPECIFIC ===== */
+.contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:start}
+
+/* Form */
+.form-card{background:var(--surface);border:1px solid var(--bd);border-radius:22px;padding:38px;box-shadow:var(--shadow-md)}
+.form-title{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-0.3px}
+.form-sub{font-size:13.5px;color:var(--ink2);margin-bottom:28px;line-height:1.65}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{position:relative;margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:7px;letter-spacing:0.3px}
+.field input,.field textarea,.field select{width:100%;padding:13px 16px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;color:var(--ink);background:var(--surface);font-family:inherit;transition:all .3s var(--ease-out);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,127,232,0.12)}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink3)}
+.field textarea{resize:vertical;min-height:120px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a7c99' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.submit-btn{width:100%;padding:16px;background:var(--grad-blue);color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;transition:all .35s var(--ease-out);box-shadow:var(--shadow-blue);font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(59,127,232,0.4)}
+.submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transition:left .7s}
+.submit-btn:hover::before{left:100%}
+.form-note{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:12px;line-height:1.6}
+.form-note span{color:var(--blue);font-weight:600}
+
+/* Sidebar */
+.contact-sidebar{display:flex;flex-direction:column;gap:16px}
+.info-card{background:var(--surface);border:1px solid var(--bd);border-radius:18px;padding:26px;transition:all .4s var(--ease-out)}
+.info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue-md)}
+.ic-ico{width:46px;height:46px;background:var(--blue-lt);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:all .4s var(--ease-out)}
+.info-card:hover .ic-ico{background:var(--grad-blue)}
+.ic-ico svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.7;transition:stroke .3s}
+.info-card:hover .ic-ico svg{stroke:#fff}
+.ic-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.ic-val{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ic-sub{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.ic-sub a{color:var(--blue)}
+.urgent-card{background:var(--grad-blue);border-radius:18px;padding:26px;color:#fff;position:relative;overflow:hidden}
+.urgent-card::before{content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%}
+.uc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:8px}
+.uc-t{font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3;position:relative}
+.uc-d{font-size:12.5px;color:rgba(255,255,255,0.82);line-height:1.65;margin-bottom:18px;position:relative}
+.uc-btn{background:#fff;color:var(--blue-dkk);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;display:inline-block;transition:all .3s var(--ease-out);position:relative}
+.uc-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,0.2)}
+.response-badges{display:flex;gap:10px;flex-wrap:wrap}
+.rb{background:var(--surface);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:7px;flex:1;min-width:130px;transition:all .3s var(--ease-out)}
+.rb:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.rb-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;box-shadow:0 0 8px rgba(34,197,94,0.6);animation:p 2s ease infinite}
+.rb strong{display:block;font-size:11px;color:var(--ink);font-weight:700}
+
+/* Why contact section */
+.wc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wc-item{text-align:center;padding:28px 20px;background:var(--surface);border:1px solid var(--bd);border-radius:16px;transition:all .4s var(--ease-out)}
+.wc-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue-md)}
+.wc-ico{width:54px;height:54px;border-radius:50%;background:var(--blue-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;transition:all .4s var(--ease-out)}
+.wc-item:hover .wc-ico{background:var(--grad-blue);box-shadow:var(--shadow-blue)}
+.wc-ico svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.7;transition:stroke .3s}
+.wc-item:hover .wc-ico svg{stroke:#fff}
+.wc-t{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.wc-d{font-size:13px;color:var(--ink2);line-height:1.65}
+
+/* Success toast (hidden by default) */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;transition:all .5s var(--ease-out);z-index:999;display:flex;align-items:center;gap:10px;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-ico{width:22px;height:22px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+
+@media (max-width:900px){
+  .contact-grid{grid-template-columns:1fr}
+  .wc-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .form-card{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="mailto:info@bluedigitalpixel.com">info@bluedigitalpixel.com</a><span>·</span>
+    <a href="tel:+923094733141">+92 309 473 3141</a>
+  </div>
+  <div class="topbar-socials">
+    <a href="https://www.facebook.com/Bluedigitalpixel" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7c4.7-.8 8.4-4.9 8.4-9.9z"/></svg></a>
+    <a href="https://www.instagram.com/bluedigitalpixel/" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2 0 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.3 1.1.4 2.2 0 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1.1.3-2.2.4-1.3 0-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.3-1.1-.4-2.2 0-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1.1-.3 2.2-.4 1.3 0 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.2.2 2 .5 2.8.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.8.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.2-.1 2-.2 2.8-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.5-2.8.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.2-.2-2-.5-2.8-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.6-.5-2.8-.5C15.7 0 15.3 0 12 0z"/><path d="M12 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zM18.4 6.9c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"/></svg></a>
+    <a href="https://www.linkedin.com/company/bluedigitalpixel" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V8.9h3.4v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.6 0 4.3 2.4 4.3 5.4v6.3zM5.3 7.3C4.2 7.3 3.3 6.4 3.3 5.3S4.2 3.3 5.3 3.3 7.3 4.2 7.3 5.3 6.4 7.3 5.3 7.3zm1.8 13.1H3.5V8.9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
+    <a href="https://twitter.com/bluedigitalpixe" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="index.html" class="logo">Blue<span>Digital</span>Pixel</a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="services/seo.html">Our Services<span class="nav-caret"></span></a></div>
+    <div class="nav-item"><a href="case-study.html">Case Studies<span class="nav-caret"></span></a></div>
+    <a href="about.html">About Us</a>
+    <a href="index.html#blog">Blog</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html" class="nbtn">Book a Free Call</a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a> <span>/</span> <span>Contact Us</span></div>
+    <div class="eyebrow"><span class="pulse"></span> Free Consultation Available</div>
+    <h1>Let's talk about <span>growing your business</span></h1>
+    <p class="lead">Whether you need SEO, a new website, or a full digital marketing strategy — our team is ready to help. Book a free call or send us a message. We respond within 4 hours.</p>
+    <div class="response-badges">
+      <div class="rb"><span class="rb-dot"></span><span><strong>Response Time</strong>Under 4 hours</span></div>
+      <div class="rb"><span class="rb-dot"></span><span><strong>Free Consultation</strong>No commitment</span></div>
+      <div class="rb"><span class="rb-dot"></span><span><strong>100% Confidential</strong>NDA available</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CONTACT -->
+<section class="sec sg2">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">Why Work With Us</div>
+      <h2 class="stit">What happens after <span>you reach out</span></h2>
+      <p class="ssub">A clear, no-pressure process from first message to campaign launch.</p>
+    </div>
+    <div class="wc-grid reveal-stagger">
+      <div class="wc-item">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="wc-t">1. Free Strategy Call</div>
+        <div class="wc-d">We listen to your goals, audit your current digital presence, and identify the biggest growth opportunities — no sales pitch, just honest advice.</div>
+      </div>
+      <div class="wc-item">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="wc-t">2. Custom Proposal</div>
+        <div class="wc-d">Within 48 hours, we send a tailored proposal with clear deliverables, pricing, and projected outcomes. Transparent — no hidden fees.</div>
+      </div>
+      <div class="wc-item">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="wc-t">3. Rapid Launch</div>
+        <div class="wc-d">Onboarding in 72 hours. First campaign reports within 30 days. You'll see data — not promises — from month one.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTACT SECTION -->
+<section class="sec sw">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <div class="form-card reveal-left">
+        <div class="form-title">Send us a message</div>
+        <div class="form-sub">Fill in the form and we'll get back to you within 4 business hours. Prefer to talk? Call us directly.</div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="field">
+              <label>First Name *</label>
+              <input type="text" name="fname" placeholder="Ahmed" required>
+            </div>
+            <div class="field">
+              <label>Last Name *</label>
+              <input type="text" name="lname" placeholder="Khan" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Email Address *</label>
+            <input type="email" name="email" placeholder="ahmed@company.com" required>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+92 300 0000000">
+            </div>
+            <div class="field">
+              <label>Company Name</label>
+              <input type="text" name="company" placeholder="Your Company">
+            </div>
+          </div>
+          <div class="field">
+            <label>Service Interested In *</label>
+            <select name="service" required>
+              <option value="" disabled selected>Select a service...</option>
+              <option>Search Engine Optimization (SEO)</option>
+              <option>E-commerce Development (Shopify)</option>
+              <option>Digital Marketing (Meta / Google Ads)</option>
+              <option>Web Development (WordPress)</option>
+              <option>TikTok Paid Marketing</option>
+              <option>Graphic Designing</option>
+              <option>Full Digital Marketing Package</option>
+              <option>Not Sure — Need Consultation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Monthly Budget (USD)</label>
+            <select name="budget">
+              <option value="" disabled selected>Select budget range...</option>
+              <option>Under $500</option>
+              <option>$500 – $1,000</option>
+              <option>$1,000 – $2,500</option>
+              <option>$2,500 – $5,000</option>
+              <option>$5,000 – $10,000</option>
+              <option>$10,000+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tell us about your project *</label>
+            <textarea name="message" placeholder="What are your main goals? What have you tried before? What's the biggest challenge right now?" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message — We'll Reply Within 4 Hours
+          </button>
+          <div class="form-note">By submitting, you agree to our privacy policy. <span>No spam, ever.</span></div>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="contact-sidebar reveal-right">
+        <div class="urgent-card">
+          <div class="uc-tag">⚡ Prefer to talk?</div>
+          <div class="uc-t">Book a free 30-min strategy call</div>
+          <div class="uc-d">Skip the form. Call us directly or WhatsApp — our team is available 9 AM – 8 PM PKT, Mon–Sat.</div>
+          <a href="tel:+923094733141" class="uc-btn">Call Now: +92 309 473 3141</a>
+        </div>
+
+        <div class="info-card">
+          <div class="ic-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77A16 16 0 0 0 14.54 15l.9-.86a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="ic-label">Phone / WhatsApp</div>
+          <div class="ic-val"><a href="tel:+923094733141" style="color:inherit">+92 309 473 3141</a></div>
+          <div class="ic-sub">Available Mon–Sat, 9 AM – 8 PM PKT</div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="ic-label">Email</div>
+          <div class="ic-val"><a href="mailto:info@bluedigitalpixel.com" style="color:var(--blue)">info@bluedigitalpixel.com</a></div>
+          <div class="ic-sub">Replies within 4 business hours</div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ic-label">Pakistan Office</div>
+          <div class="ic-val">Lahore, Pakistan</div>
+          <div class="ic-sub">605 D Block, Johar Town, Lahore</div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ic-label">UK Office</div>
+          <div class="ic-val">London, United Kingdom</div>
+          <div class="ic-sub"><a href="tel:+4591979709">+45 91 97 97 09</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="sg reveal-stagger">
+    <div class="sc"><div class="scn"><span data-count="200">0</span><span>+</span></div><div class="scl">Satisfied Clients</div></div>
+    <div class="sc"><div class="scn"><span data-count="4">0</span><span>hr</span></div><div class="scl">Response Time</div></div>
+    <div class="sc"><div class="scn"><span data-count="300">0</span><span>%</span></div><div class="scl">Avg Revenue Increase</div></div>
+    <div class="sc"><div class="scn"><span data-count="5">0</span><span>.0★</span></div><div class="scl">Clutch Rating</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="ctit reveal">Still thinking? <span style="color:#7aadf2">Let's chat first.</span></div>
+  <div class="csub reveal">No pressure, no commitment. Just an honest conversation about what digital marketing can do for your business.</div>
+  <div class="cbtns reveal">
+    <a href="tel:+923094733141" class="btn-w">📞 Call Now</a>
+    <a href="mailto:info@bluedigitalpixel.com" class="btn-ow">Send Email</a>
+  </div>
+  <div class="ctrust">Free Consultancy · No commitment · 100% confidential</div>
+</div>
+
+<footer class="ft">
+  <div>
+    <div class="fl-logo">Blue<span>Digital</span>Pixel</div>
+    <div class="fl-desc">Digital marketing agency in Lahore. Established 2018. 50+ brands, 200+ clients, 6 countries.</div>
+    <div class="fl-ct">
+      <strong>Pakistan Office</strong>605 D Block Johar Town, Lahore<br>+92 309 473 3141
+      <strong>UK Office</strong>London, United Kingdom<br>+45 91 97 97 09
+      <br><br><a href="mailto:info@bluedigitalpixel.com">info@bluedigitalpixel.com</a>
+    </div>
+  </div>
+  <div class="fc"><h4>Services</h4><a href="services/seo.html">SEO</a><a href="services/ecommerce.html">E-commerce</a><a href="services/digital-marketing.html">Digital Marketing</a><a href="services/web-development.html">Web Development</a><a href="services/tiktok-marketing.html">TikTok Marketing</a><a href="services/graphic-design.html">Graphic Design</a></div>
+  <div class="fc"><h4>Company</h4><a href="about.html">About Us</a><a href="case-study.html">Case Studies</a><a href="contact.html">Contact</a><a href="index.html#blog">Blog</a></div>
+  <div class="fc"><h4>Resources</h4><a href="contact.html">DA Checker</a><a href="contact.html">Keyword Research</a><a href="contact.html">Write for Us</a><a href="contact.html">Sitemap</a></div>
+</footer>
+<div class="fbot">
+  <span>Copyrights © 2018 Bluedigitalpixel, All rights reserved.</span>
+  <span>Best Digital Marketing Agency in Lahore Pakistan</span>
+</div>
+
+<div class="toast" id="toast">
+  <span class="toast-ico">✓</span> Message sent! We'll get back to you within 4 hours.
+</div>
+
+<script src="assets/animations.js"></script>
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(()=>{
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    btn.textContent = '✓ Message Sent!';
+    e.target.reset();
+    setTimeout(()=>toast.classList.remove('show'), 4000);
+  }, 1200);
+}
+</script>
+</body>
+</html>

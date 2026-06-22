@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coverage Skincare Case Study — Blue Digital Pixel</title>
+<meta name="description" content="How Blue Digital Pixel helped Coverage Skincare grow revenue through Shopify development and performance marketing. Read the full case study.">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+/* ===== CASE STUDY SPECIFIC ===== */
+.cs-hero{padding:90px 36px 0;background:var(--grad-hero);color:#fff;position:relative;overflow:hidden}
+.cs-hero::before{content:'';position:absolute;top:-30%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(122,173,242,0.2) 0%,transparent 70%);border-radius:50%;animation:float 18s ease-in-out infinite}
+.cs-hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto}
+.cs-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:11.5px;padding:6px 14px;border-radius:20px;margin-bottom:22px;font-weight:600}
+.cs-hero h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;max-width:860px}
+.cs-hero h1 span{color:#7aadf2}
+.cs-lead{font-size:16px;color:rgba(255,255,255,0.82);line-height:1.75;max-width:680px;margin-bottom:36px}
+.cs-meta-bar{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:0;padding:28px 0;border-top:1px solid rgba(255,255,255,0.15)}
+.cs-meta{display:flex;flex-direction:column;gap:4px}
+.cs-meta-l{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.cs-meta-v{font-size:14.5px;font-weight:700;color:#fff}
+
+/* Results banner */
+.results-banner{background:var(--surface);border-bottom:1px solid var(--bd)}
+.results-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.rb-stat{padding:32px 20px;border-right:1px solid var(--bd);transition:background .3s}
+.rb-stat:last-child{border-right:none}
+.rb-stat:hover{background:var(--blue-lt)}
+.rb-n{font-size:40px;font-weight:800;color:var(--blue);letter-spacing:-1px;line-height:1}
+.rb-l{font-size:12px;color:var(--ink2);margin-top:8px;font-weight:500}
+
+/* Content layout */
+.cs-body{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:48px;padding:60px 36px;align-items:start}
+.cs-content h2{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-0.4px;margin-bottom:14px;margin-top:44px}
+.cs-content h2:first-child{margin-top:0}
+.cs-content p{font-size:14.5px;color:var(--ink2);line-height:1.85;margin-bottom:16px}
+.cs-content p strong{color:var(--ink)}
+.cs-content ul{margin:0 0 18px 0;padding:0;list-style:none}
+.cs-content ul li{font-size:14px;color:var(--ink2);padding:8px 0 8px 22px;position:relative;border-bottom:1px solid var(--s2);line-height:1.6}
+.cs-content ul li:last-child{border:none}
+.cs-content ul li::before{content:'→';position:absolute;left:0;color:var(--blue);font-weight:600}
+
+.highlight-box{background:var(--grad-blue);border-radius:18px;padding:32px;color:#fff;margin:32px 0;position:relative;overflow:hidden}
+.highlight-box::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%}
+.hb-inner{position:relative}
+.hb-label{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:10px}
+.hb-quote{font-size:18px;font-weight:600;color:#fff;line-height:1.65;margin-bottom:14px}
+.hb-attr{font-size:12px;color:rgba(255,255,255,0.7)}
+
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.metric{background:var(--surface);border:1px solid var(--bd);border-radius:14px;padding:22px;text-align:center;transition:all .4s var(--ease-out)}
+.metric:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--blue-md)}
+.metric-n{font-size:36px;font-weight:800;color:var(--blue);letter-spacing:-1px;line-height:1}
+.metric-l{font-size:12.5px;color:var(--ink2);margin-top:7px;font-weight:500}
+
+.phase{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:24px;margin-bottom:14px;transition:all .4s var(--ease-out)}
+.phase:hover{border-color:var(--blue-md);box-shadow:var(--shadow-sm)}
+.phase-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.phase-num{width:36px;height:36px;background:var(--grad-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;flex-shrink:0}
+.phase-t{font-size:16px;font-weight:700;color:var(--ink)}
+.phase-d{font-size:13.5px;color:var(--ink2);line-height:1.72}
+
+/* Sidebar */
+.cs-sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:90px}
+.sb-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:22px}
+.sb-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--s2)}
+.sb-row:last-child{border:none}
+.sb-k{font-size:12px;color:var(--ink3)}
+.sb-v{font-size:13px;font-weight:600;color:var(--ink)}
+.service-tag{display:inline-block;background:var(--blue-lt);color:var(--blue-dk);border:1px solid var(--blue-md);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;margin:3px 3px 3px 0}
+.sb-cta{background:var(--grad-blue);border-radius:14px;padding:22px;color:#fff;text-align:center}
+.sb-cta-t{font-size:16px;font-weight:800;margin-bottom:8px}
+.sb-cta-d{font-size:12.5px;color:rgba(255,255,255,0.8);margin-bottom:16px;line-height:1.55}
+.sb-cta-btn{display:block;background:#fff;color:var(--blue-dkk);padding:11px 18px;border-radius:9px;font-size:13px;font-weight:700;transition:all .3s var(--ease-out)}
+.sb-cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,0.2)}
+
+/* Related case studies */
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rc{background:var(--surface);border:1px solid var(--bd);border-radius:14px;overflow:hidden;transition:all .4s var(--ease-out);text-decoration:none;color:inherit;display:block}
+.rc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue-md)}
+.rc-img{height:80px;display:flex;align-items:center;justify-content:center}
+.rc-body{padding:16px}
+.rc-tag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.rc-t{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.rc-d{font-size:12px;color:var(--ink2);line-height:1.55}
+
+@media (max-width:1024px){
+  .cs-body{grid-template-columns:1fr;padding:40px 18px}
+  .cs-sidebar{position:static}
+  .related-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .cs-hero h1{font-size:32px}
+  .results-inner{grid-template-columns:1fr 1fr}
+  .rb-stat:nth-child(2){border-right:none}
+  .metric-row{grid-template-columns:1fr}
+  .related-grid{grid-template-columns:1fr}
+  .cs-hero{padding:60px 18px 0}
+  .cs-meta-bar{gap:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="mailto:info@bluedigitalpixel.com">info@bluedigitalpixel.com</a><span>·</span>
+    <a href="tel:+923094733141">+92 309 473 3141</a>
+  </div>
+  <div class="topbar-socials">
+    <a href="https://www.facebook.com/Bluedigitalpixel" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7c4.7-.8 8.4-4.9 8.4-9.9z"/></svg></a>
+    <a href="https://www.instagram.com/bluedigitalpixel/" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2 0 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.3 1.1.4 2.2 0 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1.1.3-2.2.4-1.3 0-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.3-1.1-.4-2.2 0-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1.1-.3 2.2-.4 1.3 0 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.2.2 2 .5 2.8.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.8.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.2-.1 2-.2 2.8-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.5-2.8.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.2-.2-2-.5-2.8-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.6-.5-2.8-.5C15.7 0 15.3 0 12 0z"/><path d="M12 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zM18.4 6.9c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"/></svg></a>
+    <a href="https://www.linkedin.com/company/bluedigitalpixel" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V8.9h3.4v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.6 0 4.3 2.4 4.3 5.4v6.3zM5.3 7.3C4.2 7.3 3.3 6.4 3.3 5.3S4.2 3.3 5.3 3.3 7.3 4.2 7.3 5.3 6.4 7.3 5.3 7.3zm1.8 13.1H3.5V8.9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg></a>
+    <a href="https://twitter.com/bluedigitalpixe" class="ts-ico"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="index.html" class="logo">Blue<span>Digital</span>Pixel</a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="services/seo.html">Our Services<span class="nav-caret"></span></a></div>
+    <div class="nav-item"><a href="case-study.html">Case Studies<span class="nav-caret"></span></a></div>
+    <a href="about.html">About Us</a>
+    <a href="index.html#blog">Blog</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html" class="nbtn">Book a Free Call</a>
+  </div>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- CASE STUDY HERO -->
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="breadcrumbs" style="margin-bottom:18px"><a href="index.html" style="color:rgba(255,255,255,0.7)">Home</a> <span>/</span> <a href="index.html#case-studies" style="color:rgba(255,255,255,0.7)">Case Studies</a> <span>/</span> <span>Coverage Skincare</span></div>
+    <div class="cs-tag"><span class="pulse" style="background:#7aadf2;box-shadow:0 0 12px rgba(122,173,242,0.8)"></span> Shopify + Performance Marketing</div>
+    <h1>Coverage Skincare: <span>3.8× ROAS</span> in 90 Days</h1>
+    <p class="cs-lead">How Blue Digital Pixel built a Shopify store from scratch and launched a full-funnel Meta + Google campaign that turned a local skincare brand into a nationally recognised e-commerce player.</p>
+    <div class="cs-meta-bar">
+      <div class="cs-meta"><span class="cs-meta-l">Client</span><span class="cs-meta-v">Coverage Skincare</span></div>
+      <div class="cs-meta"><span class="cs-meta-l">Industry</span><span class="cs-meta-v">Beauty & Skincare</span></div>
+      <div class="cs-meta"><span class="cs-meta-l">Location</span><span class="cs-meta-v">Pakistan</span></div>
+      <div class="cs-meta"><span class="cs-meta-l">Timeline</span><span class="cs-meta-v">90 Days</span></div>
+      <div class="cs-meta"><span class="cs-meta-l">Services</span><span class="cs-meta-v">Shopify Dev, Meta Ads, Google Ads</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS BANNER -->
+<div class="results-banner">
+  <div class="results-inner">
+    <div class="rb-stat reveal"><div class="rb-n"><span data-count="380">0</span>%</div><div class="rb-l">Return on Ad Spend (ROAS)</div></div>
+    <div class="rb-stat reveal"><div class="rb-n"><span data-count="220">0</span>%</div><div class="rb-l">Revenue Growth (Q1→Q2)</div></div>
+    <div class="rb-stat reveal"><div class="rb-n"><span data-count="65">0</span>%</div><div class="rb-l">Reduction in Cost Per Purchase</div></div>
+    <div class="rb-stat reveal"><div class="rb-n"><span data-count="12">0</span>K+</div><div class="rb-l">Monthly Site Visitors</div></div>
+  </div>
+</div>
+
+<!-- CASE STUDY BODY -->
+<div class="cs-body">
+  <div class="cs-content">
+
+    <h2>The Challenge</h2>
+    <p>Coverage Skincare came to us in early 2024 as a brand with great products and zero digital infrastructure. They had an Instagram account with organic posts but no website, no ad account, no pixel, and no data. Their sales were happening entirely through DMs and word-of-mouth — not scalable.</p>
+    <p><strong>Their core problem:</strong> they were already spending time creating content that wasn't converting into sales. Competitors in the same niche were running ads and growing fast. They needed to move quickly.</p>
+    <ul>
+      <li>No website or e-commerce store — all sales via Instagram DMs</li>
+      <li>No tracking, no pixel data, starting from zero</li>
+      <li>Limited monthly budget requiring high-efficiency campaigns</li>
+      <li>Competitive market — dozens of similar brands advertising on Meta</li>
+      <li>No brand consistency — logos, colours, and tone varied across posts</li>
+    </ul>
+
+    <h2>Our Approach</h2>
+    <p>We decided to run the Shopify build and paid media setup in parallel — rather than waiting for the store to launch before starting ads. This meant we could hit the ground running from Day 1 of live traffic.</p>
+
+    <div class="phase">
+      <div class="phase-head"><div class="phase-num">01</div><div class="phase-t">Discovery & Brand Audit (Days 1–7)</div></div>
+      <div class="phase-d">Competitor analysis, target audience mapping (women 18–34, urban Pakistan), brand voice definition, and product photography guidelines. We identified that competitors were targeting broad audiences — our edge would be laser-tight interest and lookalike targeting.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-head"><div class="phase-num">02</div><div class="phase-t">Shopify Store Build (Days 7–21)</div></div>
+      <div class="phase-d">Custom Shopify theme built around the brand palette — clean, minimal, and skincare-coded. Product pages optimised for conversion with ingredient lists, before/after sections, and social proof. Meta Pixel, Google Analytics 4, and GTM installed from day one. Mobile-first — 78% of their traffic is mobile.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-head"><div class="phase-num">03</div><div class="phase-t">Campaign Architecture (Days 14–28)</div></div>
+      <div class="phase-d">Full-funnel Meta campaign structure: TOF (interest + lookalike), MOF (video view retargeting), BOF (ATC and initiate checkout retargeting). Google Performance Max for high-intent branded + category keywords. All ad creatives produced in-house — UGC style videos, carousels, and static ads.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-head"><div class="phase-num">04</div><div class="phase-t">Launch, Optimise & Scale (Days 28–90)</div></div>
+      <div class="phase-d">Weekly creative refreshes, budget reallocation to best-performing ad sets, CBO testing, and ongoing A/B testing on landing pages. By Day 60, we had enough data to build a Lookalike 1% audience from purchasers — which became our highest-ROAS ad set.</div>
+    </div>
+
+    <h2>Key Results</h2>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-n"><span data-count="3">0</span>.8×</div><div class="metric-l">ROAS (Return on Ad Spend)</div></div>
+      <div class="metric"><div class="metric-n"><span data-count="220">0</span>%</div><div class="metric-l">Revenue growth in 60 days</div></div>
+      <div class="metric"><div class="metric-n"><span data-count="65">0</span>%</div><div class="metric-l">CPP reduction month-on-month</div></div>
+      <div class="metric"><div class="metric-n"><span data-count="4">0</span>.2%</div><div class="metric-l">Store conversion rate</div></div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hb-inner">
+        <div class="hb-label">Client Quote</div>
+        <div class="hb-quote">"We went from taking orders via Instagram DMs to running a proper e-commerce business. The Blue Digital Pixel team didn't just build us a website — they built us a revenue machine. Within 3 months, our online sales exceeded what we'd been making from retail."</div>
+        <div class="hb-attr">— Founder, Coverage Skincare</div>
+      </div>
+    </div>
+
+    <h2>What Made the Difference</h2>
+    <p>Most agencies would have built the store first, then launched ads after. We ran both tracks simultaneously — meaning by the time the store went live, ad creatives were already A/B tested and the pixel had 14 days of warm-up data. This alone compressed the "learning phase" from 4–6 weeks to under 2 weeks.</p>
+    <p><strong>The second factor was creative velocity.</strong> We launched with 12 ad variations in Week 1, paused bottom-quartile performers by Day 10, and scaled winners by 20% every 3 days. This data-first creative approach is now our standard process for all e-commerce clients.</p>
+    <ul>
+      <li>Parallel store build + pixel warm-up strategy</li>
+      <li>12 creative variations at launch — not 2 or 3</li>
+      <li>Weekly creative refresh cycle to avoid audience fatigue</li>
+      <li>Purchase-based Lookalike audience activated at Day 60</li>
+      <li>Google PMax capturing branded search intent from Day 1</li>
+    </ul>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="cs-sidebar">
+    <div class="sb-card">
+      <div class="sb-title">Project Details</div>
+      <div class="sb-row"><span class="sb-k">Client</span><span class="sb-v">Coverage Skincare</span></div>
+      <div class="sb-row"><span class="sb-k">Industry</span><span class="sb-v">Beauty / D2C</span></div>
+      <div class="sb-row"><span class="sb-k">Country</span><span class="sb-v">Pakistan</span></div>
+      <div class="sb-row"><span class="sb-k">Duration</span><span class="sb-v">90 Days</span></div>
+      <div class="sb-row"><span class="sb-k">Budget Range</span><span class="sb-v">$1,000 – $2,500/mo</span></div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-title">Services Used</div>
+      <span class="service-tag">Shopify Development</span>
+      <span class="service-tag">Meta Ads</span>
+      <span class="service-tag">Google Ads</span>
+      <span class="service-tag">Creative Production</span>
+      <span class="service-tag">GTM / Analytics</span>
+      <span class="service-tag">CRO</span>
+      <span class="service-tag">Email Flows</span>
+    </div>
+    <div class="sb-card">
+      <div class="sb-title">Results at a Glance</div>
+      <div class="sb-row"><span class="sb-k">ROAS</span><span class="sb-v" style="color:var(--blue)">3.8×</span></div>
+      <div class="sb-row"><span class="sb-k">Revenue Growth</span><span class="sb-v" style="color:var(--blue)">+220%</span></div>
+      <div class="sb-row"><span class="sb-k">CPP Reduction</span><span class="sb-v" style="color:var(--blue)">−65%</span></div>
+      <div class="sb-row"><span class="sb-k">Conv. Rate</span><span class="sb-v" style="color:var(--blue)">4.2%</span></div>
+      <div class="sb-row"><span class="sb-k">Monthly Visitors</span><span class="sb-v" style="color:var(--blue)">12,000+</span></div>
+    </div>
+    <div class="sb-cta">
+      <div class="sb-cta-t">Get Similar Results</div>
+      <div class="sb-cta-d">We can build the same system for your brand. Free strategy call — no commitment.</div>
+      <a href="contact.html" class="sb-cta-btn">Book a Free Call →</a>
+    </div>
+  </aside>
+</div>
+
+<!-- RELATED CASE STUDIES -->
+<section class="sec sg2">
+  <div class="container">
+    <div class="reveal">
+      <div class="slbl">More Case Studies</div>
+      <h2 class="stit">More results we've <span>delivered</span></h2>
+    </div>
+    <div class="related-grid reveal-stagger">
+      <a href="case-study.html" class="rc"><div class="rc-img" style="background:#f0fdf4"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div class="rc-body"><div class="rc-tag" style="color:#16a34a">Web Development</div><div class="rc-t">Golden Offices</div><div class="rc-d">Complete web development + SEO for Lahore's leading real estate firm.</div></div></a>
+      <a href="case-study.html" class="rc"><div class="rc-img" style="background:#fdf2f8"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="rc-body"><div class="rc-tag" style="color:#db2777">SMM</div><div class="rc-t">JS Clothing</div><div class="rc-d">Full social media marketing system with strong ROAS from day one.</div></div></a>
+      <a href="case-study.html" class="rc"><div class="rc-img" style="background:#fffbeb"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="rc-body"><div class="rc-tag" style="color:#d97706">Shopify</div><div class="rc-t">Gym Pak</div><div class="rc-d">Hit Q1 revenue targets with Shopify + Google + Meta campaigns.</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="ctit reveal">Want results like these <span style="color:#7aadf2">for your brand?</span></div>
+  <div class="csub reveal">Every success story starts with a single conversation. Book your free strategy call today.</div>
+  <div class="cbtns reveal">
+    <a href="contact.html" class="btn-w">Get a Free Strategy Call →</a>
+    <a href="index.html#case-studies" class="btn-ow">See All Case Studies</a>
+  </div>
+  <div class="ctrust">Free Consultancy · No commitment · 100% confidential</div>
+</div>
+
+<footer class="ft">
+  <div>
+    <div class="fl-logo">Blue<span>Digital</span>Pixel</div>
+    <div class="fl-desc">Digital marketing agency in Lahore. Established 2018. 50+ brands, 200+ clients.</div>
+    <div class="fl-ct">
+      <strong>Pakistan Office</strong>605 D Block Johar Town, Lahore<br>+92 309 473 3141
+      <strong>UK Office</strong>London, United Kingdom<br>+45 91 97 97 09
+      <br><br><a href="mailto:info@bluedigitalpixel.com">info@bluedigitalpixel.com</a>
+    </div>
+  </div>
+  <div class="fc"><h4>Services</h4><a href="services/seo.html">SEO</a><a href="services/ecommerce.html">E-commerce</a><a href="services/digital-marketing.html">Digital Marketing</a><a href="services/web-development.html">Web Development</a><a href="services/tiktok-marketing.html">TikTok Marketing</a><a href="services/graphic-design.html">Graphic Design</a></div>
+  <div class="fc"><h4>Company</h4><a href="about.html">About Us</a><a href="case-study.html">Case Studies</a><a href="contact.html">Contact</a><a href="index.html#blog">Blog</a></div>
+  <div class="fc"><h4>Resources</h4><a href="contact.html">DA Checker</a><a href="contact.html">Keyword Research</a><a href="contact.html">Write for Us</a><a href="contact.html">Sitemap</a></div>
+</footer>
+<div class="fbot">
+  <span>Copyrights © 2018 Bluedigitalpixel, All rights reserved.</span>
+  <span>Best Digital Marketing Agency in Lahore Pakistan</span>
+</div>
+<div class="stky">
+  <span class="stky-l"><strong>Want similar results?</strong> — Book a free strategy call today</span>
+  <a href="contact.html" class="btn-blue" style="padding:11px 22px;font-size:13px">Get Free Consultancy →</a>
+</div>
+
+<script src="assets/animations.js"></script>
+</body>
+</html>
